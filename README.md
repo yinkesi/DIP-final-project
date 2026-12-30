@@ -1,6 +1,6 @@
 # 数字图像处理实验
 
-[第一题完整题目](q1_conv_freq/题目.md) · [课程原题与数据来源](https://github.com/zhangshaoming-tongji/DIP/tree/main/exam) · [卷积实现](q1_conv_freq/convolution.py) · [实验脚本](q1_conv_freq/run.py)
+[第一题完整题目](https://github.com/zhangshaoming-tongji/DIP/blob/main/exam/期末大作业考试题.md) · [课程原题与数据来源](https://github.com/zhangshaoming-tongji/DIP/tree/main/exam) · [卷积实现](q1_conv_freq/convolution.py) · [实验脚本](q1_conv_freq/run.py)
 
 当前进度为 1.1。第一题三幅课程灰度图在 data/q1，1.2 尚未实现。
 
