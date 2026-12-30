@@ -1,24 +1,26 @@
 # 数字图像处理实验
 
-[第一题完整题目](https://github.com/zhangshaoming-tongji/DIP/blob/main/exam/期末大作业考试题.md) · [课程原题与数据来源](https://github.com/zhangshaoming-tongji/DIP/tree/main/exam) · [卷积实现](q1_conv_freq/convolution.py) · [实验脚本](q1_conv_freq/run.py)
+[第一题完整题目](https://github.com/zhangshaoming-tongji/DIP/blob/main/exam/期末大作业考试题.md) · [课程原题与数据来源](https://github.com/zhangshaoming-tongji/DIP/tree/main/exam) · [卷积实现](q1_conv_freq/convolution.cpp) · [实验入口](q1_conv_freq/main.cpp)
 
 当前进度为 1.1。第一题三幅课程灰度图在 data/q1，1.2 尚未实现。
 
 ## 复现 1.1
 
-在仓库根目录、Python 3.12 环境下运行以下命令。
+依赖 C++17、CMake 和 OpenCV。下面是本机的 PowerShell 命令，其他电脑请调整 OpenCV 路径与生成器。在仓库根目录运行。
 
-```sh
-python -m pip install -r requirements.txt
-python q1_conv_freq/test_convolution.py -v
-python q1_conv_freq/run.py
+```powershell
+$env:Path="D:\opencv\build\install\x64\mingw\bin;$env:Path"
+cmake -S . -B build -G "MinGW Makefiles" -DOpenCV_DIR=D:/opencv/build/install/x64/mingw/lib -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+cmake --build build -j 4
+ctest --test-dir build --output-on-failure
+.\build\q1_1.exe
 ```
 
 执行实验会重新生成 results/q1_1 中的图表与 CSV。仅测试文件调用 OpenCV 的 filter2D 作独立对照。另有非对称脉冲响应、常量图边角、水平与竖直斜坡测试。
 
 ## 1.1 空域卷积与可分离卷积
 
-输入为 lena_512.png，512 × 512，单通道 8 位。计算前转为 float64，全程保留浮点响应。直接法翻转卷积核后遍历每个系数，用 NumPy 切片并行累加整幅图的对应邻域值。若核能写成列向量与行向量的外积，可先逐行卷积，再逐列卷积。两次求和按分配律展开后与直接法相同，浮点累加顺序不同会带来舍入误差。
+输入为 lena_512.png，512 × 512，单通道 8 位。计算前转为 float64，全程保留浮点响应。直接法翻转卷积核后遍历每个系数，逐像素累加邻域内的加权值。若核能写成列向量与行向量的外积，可先逐行卷积，再逐列卷积。两次求和按分配律展开后与直接法相同，浮点累加顺序不同会带来舍入误差。
 
 ### 高斯平滑与边界
 
@@ -40,20 +42,20 @@ K = 31 时，左上角补零结果有明显暗边。半径为 15，距边界不�
 
 ### 数值与性能
 
-Windows，Intel Core i9-14900HX，Python 3.12.10，NumPy 2.3.5，OpenCV 5.1.0，Matplotlib 3.11.2。每组先各预热一次，再交替执行顺序，取 8 次算术平均。计入填充、数组分配与卷积，排除读写、核构造及绘图。误差取两种浮点结果之差的绝对值最大值与平方均值的平方根。
+Windows，Intel Core i9-14900HX，MinGW GCC 8.1.0，C++17，CMake Release，OpenCV 4.13.0。每组先各预热一次，再交替执行顺序，取 8 次算术平均。计入填充、数组分配与卷积，排除读写、核构造及绘图。误差取两种浮点结果之差的绝对值最大值与平方均值的平方根。
 
 |边界|K|最大绝对误差|RMSE|直接 / ms|可分离 / ms|实测加速比|理论 K/2|
 |---|---:|---:|---:|---:|---:|---:|---:|
-|补零|5|1.42e−13|2.89e−14|15.11|7.79|1.94×|2.5×|
-|补零|15|3.98e−13|6.92e−14|135.52|20.42|6.64×|7.5×|
-|补零|31|7.96e−13|1.36e−13|538.70|35.32|15.25×|15.5×|
-|复制|5|1.42e−13|2.90e−14|14.59|7.26|2.01×|2.5×|
-|复制|15|3.98e−13|7.00e−14|125.62|18.26|6.88×|7.5×|
-|复制|31|8.24e−13|1.40e−13|531.99|35.38|15.04×|15.5×|
+|补零|5|1.42e−13|2.89e−14|3.84|2.71|1.42×|2.5×|
+|补零|15|3.98e−13|7.03e−14|24.75|4.66|5.31×|7.5×|
+|补零|31|8.24e−13|1.36e−13|109.26|8.35|13.09×|15.5×|
+|复制|5|1.42e−13|2.90e−14|3.69|2.77|1.33×|2.5×|
+|复制|15|3.98e−13|7.12e−14|24.61|4.66|5.28×|7.5×|
+|复制|31|8.24e−13|1.39e−13|107.18|8.38|12.79×|15.5×|
 
 ![平均耗时和加速比](results/q1_1/timing.png)
 
-直接法为 O(HWK²)，可分离法为 O(2HWK)。以复制边界为例，K = 5 时每像素从 25 项降到 10 项，实际只加速 2.01 倍。两次填充、中间数组读写与函数调用都需要时间。K = 31 时从 961 项降至 62 项，固定开销占比下降，实测 15.04 倍更接近理论值 15.5。缓存、内存带宽与系统负载也可能影响耗时，本实验未单独量化这些因素。
+直接法为 O(HWK²)，可分离法为 O(2HWK)。以复制边界为例，K = 5 时每像素从 25 项降到 10 项，实际只加速 1.33 倍。两次填充、中间数组读写与函数调用都需要时间。K = 31 时从 961 项降至 62 项，固定开销占比下降，实测 12.79 倍更接近理论值 15.5。缓存、内存带宽与系统负载也可能影响耗时，本实验未单独量化这些因素。
 
 [逐轮计时](results/q1_1/runs.csv) · [未舍入汇总](results/q1_1/summary.csv)
 
