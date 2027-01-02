@@ -1,0 +1,19 @@
+[CXX -O1] q3_stitching/core/homography.cpp
+[CXX -O1] q3_stitching/core/warp.cpp
+[CXX -O1] q3_stitching/features_match.cpp
+[CXX -O1] tools/test_q3_stitch.cpp
+[RUN] build/test_q3_stitch.exe
+[OK] invert3x3 passed.
+[OK] One-sided Jacobi SVD matches cv::SVD (max rel diff 1.41217e-15).
+[OK] Normalized DLT exact recovery passed.
+[OK] LM refinement reduced mean reprojection error: 0.300068 -> 0.297522 px.
+[Test RANSAC] 125 matches (60% outliers): self RANSAC inliers=50, clean-point err RANSAC=0.185524 px vs LS=645.605 px
+[OK] Self RANSAC resists outliers and is deterministic for fixed seed.
+[Test Warp] Linear ramp max err=0.65 | MAE vs OpenCV INTER_LINEAR=0.0618162
+[OK] Self bilinear warp tests passed.
+[OK] Polygon intersection & area passed.
+[OK] Chain-to-reference algebra & independent memory passed.
+[OK] Whole panorama mask and rightmost column metrics passed.
+[OK] Seam, masks, disjoint regions passed.
+[OK] All Q3 C++ unit tests passed.
+[OK] All requested C++ unit tests passed.

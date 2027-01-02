@@ -1,0 +1,4 @@
+region,description,location,local_overlap_MAD_gray,pair_overlap_MAD_gray
+R1,R1 keyboard/screen seam,box_x=1559 box_y=662 w=150 h=105,18.801,20.244
+R2,R2 background pillar parallax,box_x=1839 box_y=285 w=150 h=105,20.656,42.681
+R3,R3 right desk seam,box_x=2123 box_y=748 w=150 h=105,4.597,10.671

@@ -1,0 +1,6 @@
+image,detector,nfeatures_max,contrast_threshold,keypoints,mean_scale_circle_size,mean_response,grid4x4_coverage,grid4x4_cv,detect_ms
+view1.jpg,SIFT,3000,0.02,3000,3.53,0.019,1.0000,0.6146,260.644
+view2.jpg,SIFT,3000,0.02,3001,3.89,0.025,1.0000,0.7018,253.856
+view3.jpg,SIFT,3000,0.02,3001,3.99,0.027,1.0000,0.6196,269.564
+view4.jpg,SIFT,3000,0.02,3000,3.22,0.019,0.9375,0.6797,272.961
+view5.jpg,SIFT,3000,0.02,3000,3.07,0.016,0.9375,0.7713,279.117

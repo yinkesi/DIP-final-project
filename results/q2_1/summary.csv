@@ -1,0 +1,3 @@
+method,k,sigma,low,high,nms_pixels,strong,weak,linked_weak,edge_pixels,edge_ratio
+four,7,1,50,100,129358,31839,17815,8882,40721,0.0781893
+interp,7,1,50,100,125677,31541,17438,8495,40036,0.076874

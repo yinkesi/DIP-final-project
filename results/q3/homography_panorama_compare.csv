@@ -1,0 +1,2 @@
+comparison,canvas_width,canvas_height,mae_gray_levels,psnr_db
+self_dlt_ransac_vs_opencv_findhomography_chains,2922,1542,16.786771,17.7622

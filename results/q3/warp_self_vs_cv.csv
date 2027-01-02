@@ -1,0 +1,3 @@
+comparison,mae_gray_levels,psnr_db,notes
+single_frame_view1_pure_warp,0.050701,61.0384,Only pixels valid in both masks compared (removes overwrite-order and border policy effects)
+full_panorama_overwrite_5frames,0.086358,42.7367,5 frames drawn in same order on common valid pixels

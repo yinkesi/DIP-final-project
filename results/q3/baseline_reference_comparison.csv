@@ -1,0 +1,4 @@
+choice,ref_frame_index,ref_file,canvas_w,canvas_h,canvas_megapixels,min_h_stretch,max_h_stretch,h_stretch_max_over_min,area_scale_min,area_scale_max,area_scale_frame1,area_scale_frame3,area_scale_frame5
+leftmost,1,view1.jpg,5335,3365,17.952,1.0000,4.2907,4.2907,1.0000,10.5554,1.0000,1.6012,10.5554
+middle,3,view3.jpg,2922,1542,4.506,1.0000,1.4917,1.4917,1.0000,1.7891,1.7891,1.0000,1.6501
+rightmost,5,view5.jpg,45439,3445,156.537,1.0000,30.2826,30.2826,1.0000,69.0814,69.0814,1.7239,1.0000

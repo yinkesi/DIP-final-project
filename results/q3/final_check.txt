@@ -1,0 +1,9 @@
+
+========== [Q3 FINAL] Official pipeline with fixed constants ==========
+[Final 3.1] Keypoints detected.
+[Final 3.2/3.3] Matches & self RANSAC homographies done.
+[Final 3.3] Outlier robustness experiment done (main demo pair index 1).
+[Final warp] MAE single=0.0507006 PSNR single=61.0384 | full MAE=0.0863579 PSNR=42.7367
+[Final H compare] Self vs CV homography chains MAE=16.7868 PSNR=17.7622
+[Final 3.4] Panorama (2922x1542) and seam analysis saved to build/final_check
+[OK] Q3 mode final completed successfully.

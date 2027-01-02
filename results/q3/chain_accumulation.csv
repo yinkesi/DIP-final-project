@@ -1,0 +1,4 @@
+frame_pair_nonadjacent,coarse_matches,refined_matches,direct_ransac_inliers,direct_inlier_ratio,direct_mean_err_px,chain_vs_direct_diff_on_direct_inliers_px,chain_H_reproj_err_on_direct_inliers
+view1-view3,3000,73,14,0.1918,1.0122,842.4455,842.4478
+view2-view4,3001,41,0,0.0000,0.0000,-1.0000,-1.0000
+view3-view5,3001,62,16,0.2581,0.9192,26.7171,27.0979

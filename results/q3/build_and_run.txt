@@ -1,0 +1,34 @@
+[CXX] q3_stitching/core/homography.cpp attempt 1 of 6
+[CXX] q3_stitching/core/warp.cpp attempt 1 of 6
+[CXX] q3_stitching/features_match.cpp attempt 1 of 6
+[CXX] q3_stitching/plot_q3.cpp attempt 1 of 6
+[CXX] q3_stitching/main.cpp attempt 1 of 6
+[LINK] build/q3.exe
+[OK] Built build/q3.exe successfully.
+[RUN] build/q3.exe all
+[Q3] trial0 attempt 1
+[Trial 0] Wrong order min inliers=0 -> reordered min inliers=66
+[OK] Q3 mode trial0 completed successfully.
+[Q3] trial1 attempt 1
+[Trial 1] Long-side scale sweep done.
+[OK] Q3 mode trial1 completed successfully.
+[Q3] trial2 attempt 1
+[Trial 2] SIFT vs ORB detector comparison done.
+[OK] Q3 mode trial2 completed successfully.
+[Q3] trial3 attempt 1
+[Trial 3] Lowe ratio sweep done.
+[OK] Q3 mode trial3 completed successfully.
+[Q3] trial4 attempt 1
+[Trial 4] RANSAC tuning sweep done.
+[OK] Q3 mode trial4 completed successfully.
+[Q3] final attempt 1
+
+========== [Q3 FINAL] Official pipeline with fixed constants ==========
+[Final 3.1] Keypoints detected.
+[Final 3.2/3.3] Matches & self RANSAC homographies done.
+[Final 3.3] Outlier robustness experiment done (main demo pair index 1).
+[Final warp] MAE single=0.0507006 PSNR single=61.0384 | full MAE=0.0863579 PSNR=42.7367
+[Final H compare] Self vs CV homography chains MAE=16.7868 PSNR=17.7622
+[Final 3.4] Panorama (2922x1542) and seam analysis saved to results/q3
+[OK] Q3 mode final completed successfully.
+[OK] Completed 6 stages.
