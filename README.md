@@ -1,8 +1,8 @@
 # 《数字图像处理》期末大作业
 
-> **[查看期末实验报告（PDF）](report/数字图像处理期末报告.pdf)**（方式 A：报告发布于本公开仓库 `report/` 目录）
+> **[下载查看期末实验报告（PDF）](report/数字图像处理期末报告.pdf)** ｜ **[网页直接阅读报告（Markdown 图文版）](report/数字图像处理期末报告.md)**
 >
-> 按题号查核心函数、输入与结果图见[代码导读](CODE_GUIDE.md)；编译与运行步骤见第四节。
+> 报告以方式 A 发布于本仓库 `report/` 目录：PDF 推荐下载后用 PDF 阅读器打开（GitHub 网页若未内嵌预览，点页面右上角下载按钮即可）；Markdown 版图片全部引用仓库内相对路径，网页端点开即可直接图文预览。按题号查代码见[代码导读](CODE_GUIDE.md)。
 
 ---
 
@@ -11,7 +11,7 @@
 - **姓名**：刘鲁豪
 - **学号**：2552047
 - **Git 公开仓库链接**：[https://github.com/yinkesi/DIP-final-project](https://github.com/yinkesi/DIP-final-project)
-- **实验报告提交方式**：方式 A（发布至 Git 公开仓库）。报告 PDF 位于仓库 `report/数字图像处理期末报告.pdf`（[查看实验报告](report/数字图像处理期末报告.pdf)，网页端链接为 https://github.com/yinkesi/DIP-final-project/blob/main/report/%E6%95%B0%E5%AD%97%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86%E6%9C%9F%E6%9C%AB%E6%8A%A5%E5%91%8A.pdf ），同时在 Canvas 课程平台（期末大作业提交入口）的提交说明中提交本仓库链接。
+- **实验报告提交方式**：方式 A（发布至 Git 公开仓库）。`report/` 目录下同时提供 PDF（`report/数字图像处理期末报告.pdf`）与网页直读 Markdown 版（`report/数字图像处理期末报告.md`，与 PDF 内容一致，配图使用仓库内相对路径），同时在 Canvas 课程平台（期末大作业提交入口）的提交说明中提交本仓库链接。
 - **提交截止时间**：2027 年 1 月 11 日 08:00（北京时间）
 
 ---
@@ -47,7 +47,7 @@ DIP-final-project/
 │   └── check_results.bat / check_results.cpp / expected.txt
 ├── data/                  # 测试图像（data/q1 三张、data/q2 四张官方图；data/q3 五张自拍照片）及来源说明
 ├── results/               # 程序运行生成的结果图、网格图与 CSV 数据表（已随仓库提供完整归档）
-└── report/                # 最终实验报告 PDF（数字图像处理期末报告.pdf）
+└── report/                # 最终实验报告（PDF 下载版 + Markdown 网页直读版，共用相对路径配图）
 ```
 
 编译产物（`.o`、`.exe` 与运行时 DLL）全部生成在本地 `build/` 目录内，该目录已被 `.gitignore` 忽略，不上传到仓库。
